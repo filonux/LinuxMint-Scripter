@@ -1,0 +1,1512 @@
+{
+ "contract": 1,
+ "note": "Every control of the interface maps to the agent tool that reproduces it, or is exempt with a reason.",
+ "allow_planned": true,
+ "tools": [
+  {
+   "name": "app.state",
+   "lifecycle": "observe",
+   "current": "app.state"
+  },
+  {
+   "name": "app.health",
+   "lifecycle": "observe",
+   "current": "app.health"
+  },
+  {
+   "name": "app.describe",
+   "lifecycle": "observe",
+   "current": "app.describe"
+  },
+  {
+   "name": "app.events",
+   "lifecycle": "observe",
+   "current": "app.events"
+  },
+  {
+   "name": "target.set",
+   "lifecycle": "execute",
+   "current": "target.set"
+  },
+  {
+   "name": "target.set_language",
+   "lifecycle": "execute",
+   "current": "target.set_language"
+  },
+  {
+   "name": "effort.set",
+   "lifecycle": "execute",
+   "current": "effort.set"
+  },
+  {
+   "name": "options.set",
+   "lifecycle": "execute",
+   "current": "options.set"
+  },
+  {
+   "name": "ui.set_language",
+   "lifecycle": "execute",
+   "current": "ui.set_language"
+  },
+  {
+   "name": "chat.send",
+   "lifecycle": "execute",
+   "current": "chat.send"
+  },
+  {
+   "name": "chat.stop",
+   "lifecycle": "execute",
+   "current": "chat.stop"
+  },
+  {
+   "name": "chat.retry",
+   "lifecycle": "execute",
+   "current": "chat.retry"
+  },
+  {
+   "name": "chat.set_input",
+   "lifecycle": "execute",
+   "current": "chat.set_input"
+  },
+  {
+   "name": "chat.messages",
+   "lifecycle": "observe",
+   "current": "chat.messages"
+  },
+  {
+   "name": "chat.edit",
+   "lifecycle": "execute",
+   "current": "chat.edit"
+  },
+  {
+   "name": "chat.resend",
+   "lifecycle": "execute",
+   "current": "chat.resend"
+  },
+  {
+   "name": "chat.export",
+   "lifecycle": "observe",
+   "current": "chat.export"
+  },
+  {
+   "name": "chat.new_preview",
+   "lifecycle": "preview",
+   "current": "chat.new_preview"
+  },
+  {
+   "name": "chat.new",
+   "lifecycle": "apply",
+   "current": "chat.new",
+   "preview": "chat.new_preview"
+  },
+  {
+   "name": "chat.clear",
+   "lifecycle": "apply",
+   "current": "chat.clear",
+   "preview": "chat.new_preview"
+  },
+  {
+   "name": "chat.attach_image",
+   "lifecycle": "execute",
+   "current": "chat.attach_image"
+  },
+  {
+   "name": "chat.attach_script",
+   "lifecycle": "execute",
+   "current": "chat.attach_script"
+  },
+  {
+   "name": "chat.detach",
+   "lifecycle": "execute",
+   "current": "chat.detach"
+  },
+  {
+   "name": "plan.get",
+   "lifecycle": "observe",
+   "current": "plan.get"
+  },
+  {
+   "name": "plan.prepare",
+   "lifecycle": "execute",
+   "current": "plan.prepare"
+  },
+  {
+   "name": "plan.resume",
+   "lifecycle": "execute",
+   "current": "plan.resume"
+  },
+  {
+   "name": "templates.list",
+   "lifecycle": "observe",
+   "current": "templates.list"
+  },
+  {
+   "name": "templates.use",
+   "lifecycle": "execute",
+   "current": "templates.use"
+  },
+  {
+   "name": "templates.save",
+   "lifecycle": "execute",
+   "current": "templates.save"
+  },
+  {
+   "name": "templates.delete",
+   "lifecycle": "execute",
+   "current": "templates.delete"
+  },
+  {
+   "name": "skills.list",
+   "lifecycle": "observe",
+   "current": "skills.list"
+  },
+  {
+   "name": "skills.use",
+   "lifecycle": "execute",
+   "current": "skills.use"
+  },
+  {
+   "name": "model.list",
+   "lifecycle": "observe",
+   "current": "model.list"
+  },
+  {
+   "name": "model.set",
+   "lifecycle": "execute",
+   "current": "model.set"
+  },
+  {
+   "name": "connection.check",
+   "lifecycle": "observe",
+   "current": "connection.check"
+  },
+  {
+   "name": "compare.run",
+   "lifecycle": "execute",
+   "current": "compare.run"
+  },
+  {
+   "name": "compare.results",
+   "lifecycle": "observe",
+   "current": "compare.results"
+  },
+  {
+   "name": "compare.use",
+   "lifecycle": "execute",
+   "current": "compare.use"
+  },
+  {
+   "name": "script.get",
+   "lifecycle": "observe",
+   "current": "script.get"
+  },
+  {
+   "name": "script.set",
+   "lifecycle": "execute",
+   "current": "script.set"
+  },
+  {
+   "name": "script.patch",
+   "lifecycle": "execute",
+   "current": "script.patch"
+  },
+  {
+   "name": "script.find",
+   "lifecycle": "observe",
+   "current": "script.find"
+  },
+  {
+   "name": "script.replace",
+   "lifecycle": "execute",
+   "current": "script.replace"
+  },
+  {
+   "name": "script.clear",
+   "lifecycle": "execute",
+   "current": "script.clear"
+  },
+  {
+   "name": "script.undo",
+   "lifecycle": "undo",
+   "current": "script.undo"
+  },
+  {
+   "name": "script.redo",
+   "lifecycle": "execute",
+   "current": "script.redo"
+  },
+  {
+   "name": "script.save_preview",
+   "lifecycle": "preview",
+   "current": "script.save_preview"
+  },
+  {
+   "name": "script.save",
+   "lifecycle": "apply",
+   "current": "script.save",
+   "preview": "script.save_preview"
+  },
+  {
+   "name": "script.tab",
+   "lifecycle": "execute",
+   "current": "script.tab"
+  },
+  {
+   "name": "review.run",
+   "lifecycle": "execute",
+   "current": "review.run"
+  },
+  {
+   "name": "review.set_passes",
+   "lifecycle": "execute",
+   "current": "review.set_passes"
+  },
+  {
+   "name": "review.fragment",
+   "lifecycle": "execute",
+   "current": "review.fragment"
+  },
+  {
+   "name": "review.proposal",
+   "lifecycle": "observe",
+   "current": "review.proposal"
+  },
+  {
+   "name": "review.apply",
+   "lifecycle": "execute",
+   "current": "review.apply"
+  },
+  {
+   "name": "review.undo",
+   "lifecycle": "undo",
+   "current": "review.undo"
+  },
+  {
+   "name": "review.shellcheck",
+   "lifecycle": "observe",
+   "current": "review.shellcheck"
+  },
+  {
+   "name": "review.lint_save_preview",
+   "lifecycle": "preview",
+   "current": "review.lint_save_preview"
+  },
+  {
+   "name": "review.lint_save",
+   "lifecycle": "apply",
+   "current": "review.lint_save",
+   "preview": "review.lint_save_preview"
+  },
+  {
+   "name": "review.lint_show",
+   "lifecycle": "execute",
+   "current": "review.lint_show"
+  },
+  {
+   "name": "scan.run",
+   "lifecycle": "observe",
+   "current": "scan.run"
+  },
+  {
+   "name": "history.list",
+   "lifecycle": "observe",
+   "current": "history.list"
+  },
+  {
+   "name": "history.get",
+   "lifecycle": "observe",
+   "current": "history.get"
+  },
+  {
+   "name": "history.load",
+   "lifecycle": "execute",
+   "current": "history.load"
+  },
+  {
+   "name": "history.diff",
+   "lifecycle": "observe",
+   "current": "history.diff"
+  },
+  {
+   "name": "history.delete_preview",
+   "lifecycle": "preview",
+   "current": "history.delete_preview"
+  },
+  {
+   "name": "history.delete",
+   "lifecycle": "apply",
+   "current": "history.delete",
+   "preview": "history.delete_preview"
+  },
+  {
+   "name": "commands.list",
+   "lifecycle": "observe",
+   "current": "commands.list"
+  },
+  {
+   "name": "commands.insert",
+   "lifecycle": "execute",
+   "current": "commands.insert"
+  },
+  {
+   "name": "help.open",
+   "lifecycle": "observe",
+   "current": "help.open"
+  },
+  {
+   "name": "help.search",
+   "lifecycle": "observe",
+   "current": "help.search"
+  },
+  {
+   "name": "settings.get",
+   "lifecycle": "observe",
+   "current": "settings.get"
+  },
+  {
+   "name": "settings.set_preview",
+   "lifecycle": "preview",
+   "current": "settings.set_preview"
+  },
+  {
+   "name": "settings.set",
+   "lifecycle": "apply",
+   "current": "settings.set",
+   "preview": "settings.set_preview"
+  },
+  {
+   "name": "settings.reset_preview",
+   "lifecycle": "preview",
+   "current": "settings.reset_preview"
+  },
+  {
+   "name": "settings.reset",
+   "lifecycle": "apply",
+   "current": "settings.reset",
+   "preview": "settings.reset_preview"
+  },
+  {
+   "name": "settings.set_secret",
+   "lifecycle": "apply",
+   "current": "settings.set_secret",
+   "preview": "settings.set_preview"
+  },
+  {
+   "name": "keys.export",
+   "lifecycle": "execute",
+   "current": "keys.export"
+  },
+  {
+   "name": "keys.import_preview",
+   "lifecycle": "preview",
+   "current": "keys.import_preview"
+  },
+  {
+   "name": "keys.import",
+   "lifecycle": "apply",
+   "current": "keys.import",
+   "preview": "keys.import_preview"
+  },
+  {
+   "name": "data.wipe_preview",
+   "lifecycle": "preview",
+   "current": "data.wipe_preview"
+  },
+  {
+   "name": "data.wipe",
+   "lifecycle": "apply",
+   "current": "data.wipe",
+   "preview": "data.wipe_preview"
+  },
+  {
+   "name": "installer.options",
+   "lifecycle": "observe",
+   "current": "installer.options"
+  },
+  {
+   "name": "installer.preview",
+   "lifecycle": "preview",
+   "current": "installer.preview"
+  },
+  {
+   "name": "installer.get",
+   "lifecycle": "observe",
+   "current": "installer.get"
+  },
+  {
+   "name": "scriptya.deploy_preview",
+   "lifecycle": "preview",
+   "current": "scriptya.deploy_preview"
+  },
+  {
+   "name": "scriptya.deploy",
+   "lifecycle": "apply",
+   "current": "scriptya.deploy",
+   "preview": "scriptya.deploy_preview"
+  },
+  {
+   "name": "history.save_current",
+   "lifecycle": "execute",
+   "current": "history.save_current"
+  },
+  {
+   "name": "history.open",
+   "lifecycle": "execute",
+   "current": "history.open"
+  },
+  {
+   "name": "history.assign_project",
+   "lifecycle": "execute",
+   "current": "history.assign_project"
+  },
+  {
+   "name": "projects.list",
+   "lifecycle": "observe",
+   "current": "projects.list"
+  },
+  {
+   "name": "projects.select",
+   "lifecycle": "execute",
+   "current": "projects.select"
+  },
+  {
+   "name": "projects.create",
+   "lifecycle": "execute",
+   "current": "projects.create"
+  },
+  {
+   "name": "projects.rename",
+   "lifecycle": "execute",
+   "current": "projects.rename"
+  },
+  {
+   "name": "projects.delete_preview",
+   "lifecycle": "preview",
+   "current": "projects.delete_preview"
+  },
+  {
+   "name": "projects.delete",
+   "lifecycle": "apply",
+   "current": "projects.delete",
+   "preview": "projects.delete_preview"
+  },
+  {
+   "name": "history.export",
+   "lifecycle": "execute",
+   "current": "history.export"
+  },
+  {
+   "name": "history.import",
+   "lifecycle": "execute",
+   "current": "history.import"
+  },
+  {
+   "name": "memory.status",
+   "lifecycle": "observe",
+   "current": "memory.status"
+  },
+  {
+   "name": "memory.recall",
+   "lifecycle": "observe",
+   "current": "memory.recall"
+  },
+  {
+   "name": "memory.versions",
+   "lifecycle": "observe",
+   "current": "memory.versions"
+  },
+  {
+   "name": "memory.get",
+   "lifecycle": "observe",
+   "current": "memory.get"
+  },
+  {
+   "name": "memory.search",
+   "lifecycle": "observe",
+   "current": "memory.search"
+  },
+  {
+   "name": "memory.note",
+   "lifecycle": "execute",
+   "current": "memory.note"
+  },
+  {
+   "name": "memory.update",
+   "lifecycle": "execute",
+   "current": "memory.update"
+  },
+  {
+   "name": "memory.pending_add",
+   "lifecycle": "execute",
+   "current": "memory.pending_add"
+  },
+  {
+   "name": "memory.pending_set",
+   "lifecycle": "execute",
+   "current": "memory.pending_set"
+  },
+  {
+   "name": "memory.link",
+   "lifecycle": "execute",
+   "current": "memory.link"
+  },
+  {
+   "name": "memory.resume",
+   "lifecycle": "execute",
+   "current": "memory.resume"
+  },
+  {
+   "name": "memory.ask",
+   "lifecycle": "execute",
+   "current": "memory.ask"
+  }
+ ],
+ "controls": {
+  "#agentEnabledToggle": {
+   "tool": "settings.set"
+  },
+  "#agenticToggle": {
+   "tool": "options.set"
+  },
+  "#btnSkills": {
+   "tool": "skills.use"
+  },
+  "#btnSkillUpload": {
+   "exempt": "The model cannot open a file dialog or read a file of the person: it switches on built-in skills with skills.use, and a skill of the person is theirs to upload and approve"
+  },
+  "#btnSkillRemove": {
+   "tool": "skills.use"
+  },
+  "#btnSkillForget": {
+   "exempt": "Forgets a skill the person uploaded: the model never switches on or changes a skill of the person (skills.use only takes built-in names), so it has none to forget"
+  },
+  "#btnSkillChipRemove": {
+   "tool": "skills.use"
+  },
+  "#skillFileInput": {
+   "exempt": "The file the person chooses for a skill of their own: the model cannot read it and never switches on a skill of the person (skills.use only takes built-in names)"
+  },
+  "#skillNameInput": {
+   "exempt": "The name of a skill the person uploads, asked in a dialog after they choose the file: the model cannot upload a file, so it has no skill of the person to name"
+  },
+  "#btnConfirmSkillName": {
+   "exempt": "The name of a skill the person uploads, asked in a dialog after they choose the file: the model cannot upload a file, so it has no skill of the person to name"
+  },
+  "#btnCancelSkillName": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCloseSkillName": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnApproveWorkflow": {
+   "exempt": "The person approves a workflow file after reading it: the model cannot attach a file, so it has no workflow of the person to approve, and approving skips no permission or card"
+  },
+  "#btnCancelWorkflow": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCloseWorkflow": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnSkillStore": {
+   "exempt": "Opens the window of the skills kept in Dev Log, a window of the person: the model never switches on a skill of the person, and its own route to Dev Log is the memory tools"
+  },
+  "#btnCloseSkillStore": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnSkillStoreClose": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnSkillStoreRefresh": {
+   "exempt": "Reads the project “Skills” of Dev Log again for the window of the person; the model reads Dev Log with the memory tools"
+  },
+  "#btnSkillStoreUse": {
+   "exempt": "A skill kept in Dev Log is read, shown and switched on by the person with a click: skills.use only takes built-in names and the model never switches on a skill of the person"
+  },
+  "#skillStoreOwn": {
+   "exempt": "Saving a skill of the person in Dev Log is theirs to approve: the window shows the cleaned text and what was replaced first, and the model has no skill of the person to save (its own route to Dev Log is the memory tools)"
+  },
+  "#btnSkillStoreReview": {
+   "exempt": "Saving a skill of the person in Dev Log is theirs to approve: the window shows the cleaned text and what was replaced first, and the model has no skill of the person to save (its own route to Dev Log is the memory tools)"
+  },
+  "#btnSkillStoreWrite": {
+   "exempt": "Saving a skill of the person in Dev Log is theirs to approve: the window shows the cleaned text and what was replaced first, and the model has no skill of the person to save (its own route to Dev Log is the memory tools)"
+  },
+  "#apiKeyInputAnthropic": {
+   "tool": "settings.set_secret"
+  },
+  "#apiKeyInputLocal": {
+   "tool": "settings.set_secret"
+  },
+  "#baseUrlInput": {
+   "tool": "settings.set"
+  },
+  "#btnAgentHelp": {
+   "exempt": "view only: it opens the Help section on AI agents and changes nothing in the work"
+  },
+  "#btnAgentPanel": {
+   "exempt": "view only: it opens or folds the plan panel and changes nothing in the work"
+  },
+  "#btnCancelExportChat": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCancelHistExport": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCancelPassword": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCancelProject": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCancelSaveAs": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCancelWipe": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnChatActionsHelp": {
+   "exempt": "view only: it opens the Help section on the agent in the chat and changes nothing in the work"
+  },
+  "#btnClearAll": {
+   "tool": "chat.clear"
+  },
+  "#btnClearEditor": {
+   "tool": "script.clear"
+  },
+  "#btnCloseCommands": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCloseCompare": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCloseExportChat": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCloseHelp": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCloseHistExport": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCloseHistory": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCloseInstall": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCloseLint": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnClosePassword": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCloseProject": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCloseSaveAs": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCloseSettings": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCloseWipe": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCommands": {
+   "tool": "commands.list"
+  },
+  "#btnCompare": {
+   "tool": "compare.run"
+  },
+  "#btnConfirmHistExport": {
+   "tool": "history.export"
+  },
+  "#btnConfirmPassword": {
+   "tool": "keys.export"
+  },
+  "#btnConfirmSaveAs": {
+   "tool": "script.save"
+  },
+  "#btnConfirmWipe": {
+   "tool": "data.wipe"
+  },
+  "#btnCopy": {
+   "tool": "script.get"
+  },
+  "#btnDevlogConnect": {
+   "exempt": "it opens the Dev Log tab, which needs a click of the person: no tool opens a window"
+  },
+  "#btnDevlogDisconnect": {
+   "exempt": "it only releases the link with the Dev Log tab, which the person made with a click and which no tool can change"
+  },
+  "#btnDevlogHelp": {
+   "exempt": "view only: it opens the Help section on Dev Log and AI agents and changes nothing in the work"
+  },
+  "#btnDownloadInstaller": {
+   "tool": "installer.get"
+  },
+  "#btnDownloadUninstaller": {
+   "tool": "installer.get"
+  },
+  "#btnExportChat": {
+   "tool": "chat.export"
+  },
+  "#btnExportChatDocx": {
+   "tool": "chat.export"
+  },
+  "#btnExportChatMd": {
+   "tool": "chat.export"
+  },
+  "#btnExportChatPdf": {
+   "tool": "chat.export"
+  },
+  "#btnExportChatTxt": {
+   "tool": "chat.export"
+  },
+  "#btnExportKeys": {
+   "tool": "keys.export"
+  },
+  "#btnFind": {
+   "tool": "script.find"
+  },
+  "#btnHelp": {
+   "tool": "help.open"
+  },
+  "#btnHistExport": {
+   "tool": "history.export"
+  },
+  "#btnHistImport": {
+   "tool": "history.import"
+  },
+  "#btnHistSave": {
+   "tool": "history.save_current"
+  },
+  "#btnHistory": {
+   "tool": "history.list"
+  },
+  "#btnImportKeys": {
+   "tool": "keys.import"
+  },
+  "#btnInstall": {
+   "tool": "installer.preview"
+  },
+  "#btnInstallDone": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnLanguage": {
+   "tool": "ui.set_language"
+  },
+  "#btnLintDone": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnLintDownloadRunner": {
+   "tool": "review.lint_save"
+  },
+  "#btnLintDownloadScript": {
+   "tool": "review.lint_save"
+  },
+  "#btnLintLoadFile": {
+   "tool": "review.lint_show"
+  },
+  "#btnLintShellCheckNet": {
+   "tool": "review.shellcheck"
+  },
+  "#btnLintShow": {
+   "tool": "review.lint_show"
+  },
+  "#btnNew": {
+   "tool": "chat.new"
+  },
+  "#btnOpenWipe": {
+   "tool": "data.wipe_preview"
+  },
+  "#btnPickFiles": {
+   "tool": "chat.attach_script"
+  },
+  "#btnProjectDelete": {
+   "tool": "projects.delete"
+  },
+  "#btnProjectNew": {
+   "tool": "projects.create"
+  },
+  "#btnProjectRename": {
+   "tool": "projects.rename"
+  },
+  "#btnRemoveAttachment": {
+   "tool": "chat.detach"
+  },
+  "#btnResetSettings": {
+   "tool": "settings.reset"
+  },
+  "#btnReviewLoop": {
+   "tool": "review.run"
+  },
+  "#btnRunCompare": {
+   "tool": "compare.run"
+  },
+  "#btnSave": {
+   "tool": "script.save"
+  },
+  "#btnSaveProject": {
+   "tool": "projects.create"
+  },
+  "#btnSaveSettings": {
+   "tool": "settings.set"
+  },
+  "#btnScriptyaHelp": {
+   "exempt": "view only: it opens the Help entry on the Scriptya menu and changes nothing in the work"
+  },
+  "#btnSettings": {
+   "tool": "settings.get"
+  },
+  "#btnShellCheck": {
+   "tool": "review.shellcheck"
+  },
+  "#btnTestConnection": {
+   "tool": "connection.check"
+  },
+  "#btnUploadFiles": {
+   "tool": "chat.attach_script"
+  },
+  "#btnWipeExportKeys": {
+   "tool": "keys.export"
+  },
+  "#chatActionsLevel": {
+   "exempt": "the person's own setting: what the model of the chat may do cannot be changed by an agent or by the model (settings.set refuses chat_actions; settings.get reads it)"
+  },
+  "#chatInput": {
+   "tool": "chat.set_input"
+  },
+  "#commandsSearch": {
+   "tool": "commands.list"
+  },
+  "#compareModelA": {
+   "tool": "compare.run"
+  },
+  "#compareModelB": {
+   "tool": "compare.run"
+  },
+  "#comparePrompt": {
+   "tool": "compare.run"
+  },
+  "#compareSelectA": {
+   "tool": "compare.run"
+  },
+  "#compareSelectB": {
+   "tool": "compare.run"
+  },
+  "#connTestFilter": {
+   "exempt": "it narrows the list of models the check found: a view filter; the agent receives the whole list from the tool"
+  },
+  "#contextLimitInput": {
+   "tool": "settings.set"
+  },
+  "#cronExprInput": {
+   "tool": "installer.preview"
+  },
+  "#devlogAutoWrite": {
+   "tool": "settings.set"
+  },
+  "#devlogBudget": {
+   "tool": "settings.set"
+  },
+  "#devlogEnabledToggle": {
+   "tool": "settings.set"
+  },
+  "#devlogIncludeScript": {
+   "tool": "settings.set"
+  },
+  "#devlogPlanSync": {
+   "tool": "settings.set"
+  },
+  "#devlogReadOnOpen": {
+   "tool": "settings.set"
+  },
+  "#devlogRepoLink": {
+   "exempt": "opens the Dev Log repository on GitHub in a new tab; it reads and changes nothing in the work"
+  },
+  "#devlogUrlInput": {
+   "tool": "settings.set"
+  },
+  "#distroBtn": {
+   "tool": "target.set"
+  },
+  "#effortBtn": {
+   "tool": "effort.set"
+  },
+  "#encryptKeysToggle": {
+   "tool": "keys.export"
+  },
+  "#envNotesInput": {
+   "tool": "settings.set"
+  },
+  "#fbCase": {
+   "tool": "script.find"
+  },
+  "#fbClose": {
+   "exempt": "view only: it hides the search bar, which script.find opens when it shows the search, and changes nothing in the work"
+  },
+  "#fbFind": {
+   "tool": "script.find"
+  },
+  "#fbNext": {
+   "tool": "script.find"
+  },
+  "#fbPrev": {
+   "tool": "script.find"
+  },
+  "#fbRegex": {
+   "tool": "script.find"
+  },
+  "#fbReplace": {
+   "tool": "script.replace"
+  },
+  "#fbReplaceAll": {
+   "tool": "script.replace"
+  },
+  "#fbReplaceOne": {
+   "tool": "script.patch"
+  },
+  "#fbToggleReplace": {
+   "exempt": "view only: it shows or hides the replace row of the search bar, and changes nothing in the work"
+  },
+  "#histExportChats": {
+   "tool": "history.export"
+  },
+  "#histExportEncrypt": {
+   "tool": "history.export"
+  },
+  "#historySearch": {
+   "tool": "history.list"
+  },
+  "#importHistoryFileInput": {
+   "tool": "history.import"
+  },
+  "#importKeysFileInput": {
+   "tool": "keys.import"
+  },
+  "#installPathInput": {
+   "tool": "installer.preview"
+  },
+  "#installRememberScriptya": {
+   "tool": "settings.set"
+  },
+  "#langSelect": {
+   "tool": "target.set_language"
+  },
+  "#langShortcutToggle": {
+   "tool": "settings.set"
+  },
+  "#lintFileInput": {
+   "tool": "review.lint_show"
+  },
+  "#lintOutput": {
+   "tool": "review.lint_show"
+  },
+  "#maxTokensInput": {
+   "tool": "settings.set"
+  },
+  "#modelPickerToggle": {
+   "tool": "model.list"
+  },
+  "#modelSelect": {
+   "tool": "model.set"
+  },
+  "#onCalendarInput": {
+   "tool": "installer.preview"
+  },
+  "#projectNameInput": {
+   "tool": "projects.create"
+  },
+  "#projectSelect": {
+   "tool": "projects.select"
+  },
+  "#pwdModalInput1": {
+   "tool": "keys.export"
+  },
+  "#pwdModalInput2": {
+   "tool": "keys.export"
+  },
+  "#rememberScriptyaChoice": {
+   "tool": "settings.set"
+  },
+  "#reviewPassesInput": {
+   "tool": "review.set_passes"
+  },
+  "#saveAsNameInput": {
+   "tool": "script.save"
+  },
+  "#saveAsScriptya": {
+   "tool": "script.save"
+  },
+  "#scriptyaChoiceSelect": {
+   "tool": "settings.set"
+  },
+  "#scriptyaConfirmToggle": {
+   "tool": "settings.set"
+  },
+  "#scriptyaEnabledToggle": {
+   "tool": "settings.set"
+  },
+  "#scriptyaRepoLink": {
+   "exempt": "opens the Scriptya repository on GitHub in a new tab; it reads and changes nothing in the work"
+  },
+  "#scriptyaTerminalToggle": {
+   "tool": "settings.set"
+  },
+  "#scriptyaToggle": {
+   "tool": "scriptya.deploy_preview"
+  },
+  "#sendBtn": {
+   "tool": "chat.send"
+  },
+  "#stopBtn": {
+   "tool": "chat.stop"
+  },
+  "#systemPromptInput": {
+   "tool": "settings.set"
+  },
+  "#tabLinux": {
+   "tool": "target.set"
+  },
+  "#tabMint": {
+   "tool": "target.set"
+  },
+  "#tempRange": {
+   "tool": "settings.set"
+  },
+  "#templateSelect": {
+   "tool": "templates.use"
+  },
+  "#btnCloseTemplate": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnCancelTemplate": {
+   "exempt": "closes or cancels a window: an agent has no windows, what the window asks for is an argument of the tool"
+  },
+  "#btnSaveTemplate": {
+   "tool": "templates.save"
+  },
+  "#templateNameInput": {
+   "tool": "templates.save"
+  },
+  "#templateDescInput": {
+   "tool": "templates.save"
+  },
+  "#templateTextInput": {
+   "tool": "templates.save"
+  },
+  "#terminalToggle": {
+   "tool": "options.set"
+  },
+  "#topPRange": {
+   "tool": "settings.set"
+  },
+  "#unitDescInput": {
+   "tool": "installer.preview"
+  },
+  "#unitNameInput": {
+   "tool": "installer.preview"
+  },
+  "#unitRestartToggle": {
+   "tool": "installer.preview"
+  },
+  "#uploadFileInput": {
+   "tool": "chat.attach_script"
+  },
+  "#verifyToggle": {
+   "tool": "options.set"
+  },
+  "#wipeCatDevlog": {
+   "tool": "data.wipe"
+  },
+  "#wipeCatHistory": {
+   "tool": "data.wipe"
+  },
+  "#wipeCatKeys": {
+   "tool": "data.wipe"
+  },
+  "#wipeCatSettings": {
+   "tool": "data.wipe"
+  },
+  "#wipeEncryptToggle": {
+   "tool": "keys.export"
+  },
+  "[data-chat-domain]": {
+   "exempt": "the person's own boxes for the parts of the program the model of the chat may use; no agent or model can change them (settings.set refuses chat_actions; settings.get reads them)",
+   "count": 7
+  },
+  "[data-cron]": {
+   "tool": "installer.preview",
+   "count": 4
+  },
+  "[data-oncal]": {
+   "tool": "installer.preview",
+   "count": 3
+  },
+  "[data-preset]": {
+   "tool": "settings.set",
+   "count": 11
+  },
+  "[data-provider-class]": {
+   "tool": "settings.set",
+   "count": 2
+  },
+  "[data-provider]": {
+   "tool": "settings.set",
+   "count": 1
+  },
+  "[data-scope]": {
+   "tool": "installer.preview",
+   "count": 2
+  },
+  "[data-size]": {
+   "tool": "settings.set",
+   "count": 4
+  },
+  "[data-task]": {
+   "tool": "installer.preview",
+   "count": 4
+  },
+  "[data-temp]": {
+   "tool": "settings.set",
+   "count": 3
+  }
+ },
+ "dynamic": [
+  {
+   "control": "pick a model in the list of «Check connection and models» in Settings",
+   "token": "conn-model",
+   "tool": "model.set"
+  },
+  {
+   "control": "delete a history entry",
+   "token": ".h-del",
+   "tool": "history.delete"
+  },
+  {
+   "control": "load a saved version",
+   "token": ".hv-load",
+   "tool": "history.load"
+  },
+  {
+   "control": "compare two versions",
+   "token": "diffBtn",
+   "tool": "history.diff"
+  },
+  {
+   "control": "show the versions of an entry",
+   "token": "toggleBtn",
+   "tool": "history.get"
+  },
+  {
+   "control": "browse the history list",
+   "token": "historyList",
+   "tool": "history.list"
+  },
+  {
+   "control": "insert a quick command into the chat",
+   "token": ".cmd-insert",
+   "tool": "commands.insert"
+  },
+  {
+   "control": "put a phrase of the Commands drawer in the chat box",
+   "token": ".cmd-tochat",
+   "tool": "chat.set_input"
+  },
+  {
+   "control": "browse and copy quick commands",
+   "token": "commandsList",
+   "tool": "commands.list"
+  },
+  {
+   "control": "apply the proposal of a review card",
+   "token": "applyBtn",
+   "tool": "review.apply"
+  },
+  {
+   "control": "undo the proposal of a review card",
+   "token": "undoBtn",
+   "tool": "review.undo"
+  },
+  {
+   "control": "allow or deny an action that the model of the chat asked for, from its card (Escape denies)",
+   "token": "act-allow",
+   "exempt": "only the person confirms what the model of the chat asks: a tool for it would let the model approve its own actions"
+  },
+  {
+   "control": "view the note that the model of the chat wrote in the Dev Log tab, from its card",
+   "token": "act-view",
+   "exempt": "selectVersion moves the screen of the person in Dev Log: it is only for their click, never a tool of the model"
+  },
+  {
+   "control": "copy a note that the tools could not write to Dev Log, from its card",
+   "token": "act-copy",
+   "exempt": "the clipboard is the person's: it serves to paste by hand a note that the tools could not write"
+  },
+  {
+   "control": "resume the work as a plan: the open tasks of the project on screen as the plan card, from the card that offers to resume the work",
+   "token": "resume-plan",
+   "tool": "memory.resume"
+  },
+  {
+   "control": "view the last note of the project in the Dev Log tab, from the card that offers to resume the work",
+   "token": "resume-view",
+   "exempt": "selectVersion moves the screen of the person in Dev Log: it is only for their click, never a tool of the model"
+  },
+  {
+   "control": "close the card that offers to resume the work",
+   "token": "resume-skip",
+   "exempt": "the card is a notice of the page for the person: closing it changes nothing the model could ask for"
+  },
+  {
+   "control": "retry after an error",
+   "token": "msg-retry-btn",
+   "tool": "chat.retry"
+  },
+  {
+   "control": "use a comparison result",
+   "token": "useBtn",
+   "tool": "compare.use"
+  },
+  {
+   "control": "pick a model from the list",
+   "token": "modelPickerPanel",
+   "tool": "model.set"
+  },
+  {
+   "control": "pick an effort level from its menu",
+   "token": "effort-opt-",
+   "tool": "effort.set"
+  },
+  {
+   "control": "pick a distro from its menu",
+   "token": "distro-opt-",
+   "tool": "target.set"
+  },
+  {
+   "control": "review, fix or ask about a line or selection",
+   "token": "lineMenu",
+   "tool": "review.fragment"
+  },
+  {
+   "control": "read the notices (toasts)",
+   "token": "showToast",
+   "tool": "app.events"
+  },
+  {
+   "control": "open a history entry (its conversation and script)",
+   "token": "openHistoryEntry",
+   "tool": "history.open"
+  },
+  {
+   "control": "move an entry to another project",
+   "token": "h-project-chip",
+   "tool": "history.assign_project"
+  },
+  {
+   "control": "pick a project from the move menu",
+   "token": "projectMenu",
+   "tool": "history.assign_project"
+  },
+  {
+   "control": "list the projects of the history",
+   "token": "renderProjectBar",
+   "tool": "projects.list"
+  },
+  {
+   "control": "jump to a finding of the analysis card",
+   "token": "lint-row",
+   "exempt": "moves the editor cursor; the agent receives the line numbers from review.lint_show"
+  },
+  {
+   "control": "copy the findings of the analysis card",
+   "token": "lint-copy",
+   "tool": "review.lint_show"
+  },
+  {
+   "control": "fix the findings of the analysis card with the AI",
+   "token": "lint-fix",
+   "tool": "chat.send"
+  },
+  {
+   "control": "copy the text of a chat message",
+   "token": "msg-act-copy",
+   "tool": "chat.messages"
+  },
+  {
+   "control": "edit the text of a chat message",
+   "token": "msg-act-edit",
+   "tool": "chat.edit"
+  },
+  {
+   "control": "save the edit of a chat message",
+   "token": "msg-edit-save",
+   "tool": "chat.edit"
+  },
+  {
+   "control": "save the edit of a message of the person and ask the model again from it",
+   "token": "msg-edit-retry",
+   "tool": "chat.resend"
+  },
+  {
+   "control": "cancel the edit of a chat message",
+   "token": "msg-edit-cancel",
+   "exempt": "closes the editor without changing anything; the agent gives the new text to chat.edit directly"
+  },
+  {
+   "control": "fold the progress panel into a slim bar or open it again",
+   "token": "ap-toggle",
+   "exempt": "view only: it folds or opens the panel and changes nothing in the work"
+  },
+  {
+   "control": "fold or unfold the finished steps of the plan in the progress panel",
+   "token": "ap-fold",
+   "exempt": "view only: it unfolds the finished steps and changes nothing in the work"
+  },
+  {
+   "control": "choose which plan of the chat the progress panel shows",
+   "token": "ap-plan-key",
+   "exempt": "view only: it changes which plan the panel shows and changes nothing in the work; the agent reads any plan with plan.get"
+  },
+  {
+   "control": "bring the editor into view and focus it from the progress panel",
+   "token": "ap-out-show",
+   "exempt": "moves the view and the keyboard focus to the editor; the agent reads the script with script.get"
+  },
+  {
+   "control": "open the plan on show in the editor as a read-only tab",
+   "token": "ap-plan-show",
+   "exempt": "view only: it shows the plan's Markdown over the editor and changes nothing in the work; the agent reads the plan with plan.get"
+  },
+  {
+   "control": "mark a chat diff in the editor (summary button) or jump to one of its areas (button on the area head)",
+   "token": "msg-diff-mark",
+   "exempt": "view only: it tints the lines a review pass wrote and shows the removed ones as ghost rows over the editor; it changes no text and any edit clears it"
+  },
+  {
+   "control": "save the script from the progress panel (opens the save dialog)",
+   "token": "ap-out-save",
+   "tool": "script.save"
+  },
+  {
+   "control": "download a plan as a Markdown file from its card in the chat",
+   "token": "plan-dl",
+   "tool": "plan.get"
+  },
+  {
+   "control": "download the plan on show as a Markdown file from the progress panel",
+   "token": "ap-plan-save",
+   "tool": "plan.get"
+  },
+  {
+   "control": "copy the plan on show as Markdown from the progress panel",
+   "token": "ap-plan-copy",
+   "tool": "plan.get"
+  },
+  {
+   "control": "resume the latest plan from its card in the chat",
+   "token": "plan-resume",
+   "tool": "plan.resume"
+  },
+  {
+   "control": "resume the plan on show from the progress panel",
+   "token": "ap-plan-resume",
+   "tool": "plan.resume"
+  },
+  {
+   "control": "add the plan on show to Dev Log as a note from the progress panel",
+   "token": "ap-plan-devlog",
+   "tool": "memory.note"
+  },
+  {
+   "control": "copy the script from the progress panel",
+   "token": "ap-out-copy",
+   "tool": "script.get"
+  },
+  {
+   "control": "turn the agentic plan on or off from the empty plan panel",
+   "token": "ap-blank-btn",
+   "tool": "options.set"
+  },
+  {
+   "control": "switch to another script tab",
+   "token": "data-tab",
+   "tool": "script.tab"
+  },
+  {
+   "control": "close a script tab",
+   "token": "data-close",
+   "tool": "script.tab"
+  },
+  {
+   "control": "open a new script tab",
+   "token": "data-add",
+   "tool": "script.tab"
+  },
+  {
+   "control": "pick a built-in skill from the Skills menu",
+   "token": "skill-opt-",
+   "tool": "skills.use"
+  },
+  {
+   "control": "pick a skill the person uploaded from the Skills menu",
+   "token": "skill-own-",
+   "exempt": "The model only switches on built-in skills with skills.use: a skill the person uploaded stays theirs to change"
+  },
+  {
+   "control": "pick a skill kept in Dev Log from its window",
+   "token": "skill-store-",
+   "exempt": "A skill kept in Dev Log is read, shown and switched on by the person with a click: skills.use only takes built-in names and the model never switches on a skill of the person"
+  },
+  {
+   "control": "load a template of the person back into the form of its window",
+   "token": "template-row-name",
+   "tool": "templates.save"
+  },
+  {
+   "control": "delete a template of the person (the first press arms the button, the second deletes it)",
+   "token": "template-row-del",
+   "tool": "templates.delete"
+  }
+ ],
+ "shortcuts": [
+  {
+   "key": "Enter",
+   "tool": "chat.send"
+  },
+  {
+   "key": "Ctrl+F",
+   "tool": "script.find"
+  },
+  {
+   "key": "Ctrl+Shift+F",
+   "tool": "script.replace"
+  },
+  {
+   "key": "Ctrl+Z / Ctrl+Y",
+   "tool": "script.undo"
+  },
+  {
+   "key": "L (interface language)",
+   "tool": "ui.set_language"
+  },
+  {
+   "key": "Ctrl+V with an image",
+   "tool": "chat.attach_image"
+  },
+  {
+   "key": "drop a file on the window",
+   "tool": "chat.attach_script"
+  },
+  {
+   "key": "Escape, arrows, Home, End and Tab inside menus",
+   "exempt": "keyboard navigation of widgets the agent does not need"
+  },
+  {
+   "key": "Ctrl and the arrows, or the grip, inside the language and quick-template menus",
+   "exempt": "the size of a menu is a visual wish of the person"
+  }
+ ],
+ "listeners_total": 277
+}
