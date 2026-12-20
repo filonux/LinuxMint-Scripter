@@ -351,7 +351,10 @@ class Sandbox:
             (bin_dir / name).write_text(body); (bin_dir / name).chmod(0o755)
 
     def env(self, **extra: str) -> dict[str, str]:
-        return {**os.environ, 'HOME': str(self.home), 'TMPDIR': str(self.tmp), 'CRON_STORE': str(self.store),
+        # A rustup shim finds its toolchains under the real HOME: with the sandbox HOME alone rustc could not start.
+        rust = {name: os.environ.get(name) or str(Path.home() / folder) for name, folder in (('RUSTUP_HOME', '.rustup'), ('CARGO_HOME', '.cargo'))}
+        rust = {name: path for name, path in rust.items() if Path(path).exists()}
+        return {**os.environ, **rust, 'HOME': str(self.home), 'TMPDIR': str(self.tmp), 'CRON_STORE': str(self.store),
                 'CALL_LOG': str(self.log), 'PATH': f'{self.bin}:{os.environ.get("PATH", "")}', **extra}
 
     def run(self, script: str, *args: str, **extra: str) -> subprocess.CompletedProcess[str]:
