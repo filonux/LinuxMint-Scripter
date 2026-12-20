@@ -54,17 +54,23 @@ You choose the model: a local server (LM Studio, Ollama), any OpenAI-compatible 
   <p><a href="assets/demo.mp4">Watch the Linux Mint demo by Filonux (demo.mp4)</a></p>
 </video>
 
+https://github.com/user-attachments/assets/16d6437f-f6fe-4523-93b9-98b93549d4ec
+
 **By Filonux: Linux interface**
 
 <video src="assets/demo-1.mp4" controls preload="metadata" width="100%">
   <p><a href="assets/demo-1.mp4">Watch the Linux demo by Filonux (demo-1.mp4)</a></p>
 </video>
 
+https://github.com/user-attachments/assets/51246130-78a2-4637-abaf-9393bbf83d48
+
 **With an AI agent, Dev Log and Scriptya**
 
 <video src="assets/demo-DevLog-Scriptya.mp4" controls preload="metadata" width="100%">
   <p><a href="assets/demo-DevLog-Scriptya.mp4">Watch the demo with Dev Log and Scriptya (demo-DevLog-Scriptya.mp4)</a></p>
 </video>
+
+https://github.com/user-attachments/assets/7e23fbc2-5c61-4032-abc8-9845a7abd445
 
 ## Screenshots
 
