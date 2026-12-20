@@ -1,0 +1,194 @@
+name: Quality
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "24", "26"]
+    env:
+      SHELLCHECK_VERSION: 0.11.0
+      SHELLCHECK_SHA256: 8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198
+      RUFF_VERSION: 0.17.4
+      RUFF_SHA256: 3ab2b34aeacdbc1ea5c529cdbda3e05792633d587228123fd09f3b5a0facb27a
+      ACTIONLINT_VERSION: 1.7.12
+      ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js ${{ matrix.node }}
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install pinned ShellCheck
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+          url="https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/${archive}"
+          curl --fail --location --retry 4 --retry-delay 2 --output "$RUNNER_TEMP/$archive" "$url"
+          printf '%s  %s\n' "$SHELLCHECK_SHA256" "$RUNNER_TEMP/$archive" | sha256sum --check --status
+          tar -xJf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          install -D -m 0755 "$RUNNER_TEMP/shellcheck-v${SHELLCHECK_VERSION}/shellcheck" "$RUNNER_TEMP/bin/shellcheck"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Install pinned Ruff
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="ruff-x86_64-unknown-linux-gnu.tar.gz"
+          url="https://github.com/astral-sh/ruff/releases/download/${RUFF_VERSION}/${archive}"
+          curl --fail --location --retry 4 --retry-delay 2 --output "$RUNNER_TEMP/$archive" "$url"
+          printf '%s  %s\n' "$RUFF_SHA256" "$RUNNER_TEMP/$archive" | sha256sum --check --status
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          install -D -m 0755 "$RUNNER_TEMP/ruff-x86_64-unknown-linux-gnu/ruff" "$RUNNER_TEMP/bin/ruff"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Install pinned actionlint
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          url="https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${archive}"
+          curl --fail --location --retry 4 --retry-delay 2 --output "$RUNNER_TEMP/$archive" "$url"
+          printf '%s  %s\n' "$ACTIONLINT_SHA256" "$RUNNER_TEMP/$archive" | sha256sum --check --status
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" actionlint
+          install -D -m 0755 "$RUNNER_TEMP/actionlint" "$RUNNER_TEMP/bin/actionlint"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Show toolchain versions
+        shell: bash
+        run: |
+          node --version
+          python3 --version
+          shellcheck --version
+          ruff --version
+          actionlint -version
+          go version
+          php --version
+          ruby --version
+          rustc --version
+          perl --version
+
+      - name: Run the complete test suite
+        env:
+          REQUIRE_SHELLCHECK: "1"
+          REQUIRE_RUFF: "1"
+          REQUIRE_ACTIONLINT: "1"
+          REQUIRE_INTERPRETERS: "1"
+        run: bash tests/run-tests.sh
+
+  # One process holding every interface test runs out of memory, so they run in nine groups.
+  # jsdom is installed outside the repository; without it the suite prints SKIP and exits 0,
+  # so the install step ends by loading it.
+  ui:
+    name: Interface tests (${{ matrix.group }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: chat
+            filter: '^the chat\b'
+          - group: skills
+            filter: '^the skills\b'
+          - group: workflow
+            filter: '^the workflow\b'
+          - group: other "the" tests
+            filter: '^the (?!chat\b|skills\b|workflow\b)'
+          - group: plan
+            filter: '^(plan|agentic)\b'
+          - group: model and history
+            filter: '^(model|message|chatView|settings|size|clear|history|context|find|chat\.|chat follow)\b'
+          - group: memory
+            filter: '^memory\b'
+          - group: sweep
+            filter: '^sweep\b'
+          - group: review and files
+            filter: '^(analysis|review|diff|file|HTML|escapeHtml|editor|a requested)\b'
+    env:
+      JSDOM_VERSION: 31.0.1
+      JSDOM_INTEGRITY: sha512-CbhJL8ZQg3eKswxSZth4QO9tW0jPIhmR0vtSXQSbKSfWbwIT6hoRc17wdHIVTQ43KI0mdV5iTJr3281IDgVZ5g==
+      # Dependencies of jsdom are resolved as they were on this date.
+      JSDOM_BEFORE: 2026-11-29T00:00:00Z
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      - name: Install pinned jsdom outside the repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/jsdom"
+          cd "$RUNNER_TEMP/jsdom"
+          npm pack "jsdom@${JSDOM_VERSION}"
+          actual="sha512-$(openssl dgst -sha512 -binary "jsdom-${JSDOM_VERSION}.tgz" | base64 -w0)"
+          [[ "$actual" == "$JSDOM_INTEGRITY" ]] || { echo "jsdom integrity mismatch: $actual" >&2; exit 1; }
+          npm install --ignore-scripts --no-audit --no-fund --before="$JSDOM_BEFORE" "./jsdom-${JSDOM_VERSION}.tgz"
+          NODE_PATH="$PWD/node_modules" node -e "require('jsdom')"
+          echo "NODE_PATH=$PWD/node_modules" >> "$GITHUB_ENV"
+
+      - name: Run the interface tests
+        env:
+          NODE_OPTIONS: --max-old-space-size=3072
+          UI_FILTER: ${{ matrix.filter }}
+        run: node tests/test_ui_jsdom.js
+
+  anchors:
+    name: Mutation anchors
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check that every mutation anchor matches once
+        run: python3 tests/mutation_check.py --anchors
+
+  whitespace:
+    name: Whitespace in the last commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # git show --check needs the parent commit. The default checkout has one commit only
+      # (a merge commit for pull requests), so git would report the whole tree as new.
+      - name: Checkout the head commit and its parent
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      # Markdown and text documents (READMEs, docs, the licence, the working plan) are left out: no document decides this job.
+      - name: Check whitespace errors in the last commit
+        run: |
+          git show --check --oneline --no-renames HEAD -- . ':(exclude)*.md' ':(exclude)*.txt' ':(exclude)LICENSE*'
