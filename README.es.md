@@ -54,17 +54,23 @@ El modelo lo eliges tú: un servidor local (LM Studio, Ollama), cualquier API en
   <p><a href="assets/demo.mp4">Ver la demo de Linux Mint de Filonux (demo.mp4)</a></p>
 </video>
 
+https://github.com/user-attachments/assets/f88b76d5-b1c1-4ea1-8bf8-246ca5cbbf68
+
 **Por Filonux: interfaz de Linux**
 
 <video src="assets/demo-1.mp4" controls preload="metadata" width="100%">
   <p><a href="assets/demo-1.mp4">Ver la demo de Linux de Filonux (demo-1.mp4)</a></p>
 </video>
 
+https://github.com/user-attachments/assets/423479e9-dff0-4597-bc0e-a6e3287d0c09
+
 **Con un agente de IA, Bitácora Dev y Scriptya**
 
 <video src="assets/demo-DevLog-Scriptya.mp4" controls preload="metadata" width="100%">
   <p><a href="assets/demo-DevLog-Scriptya.mp4">Ver la demo con Bitácora Dev y Scriptya (demo-DevLog-Scriptya.mp4)</a></p>
 </video>
+
+https://github.com/user-attachments/assets/9257fbb5-586a-4e5d-9480-f15388b75a2e
 
 ## Capturas de pantalla
 
